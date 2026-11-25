@@ -31,9 +31,11 @@ logger.addHandler(handler)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ICON_PATH = os.path.join(BASE_DIR, "tray_icon.ico")
 COMFY_PATH = os.path.join(BASE_DIR, "main.py")
-LOCAL_MODELS = os.path.expanduser("~/comfyui/models")
-GLOBAL_MODELS = "/mnt/vfx/projects/SSELibrary/libraries/comfyui/models"
-GLOBAL_WORKFLOWS = "/mnt/vfx/projects/SSELibrary/libraries/comfyui/workflows"
+USER_DIR = os.environ["COMFYUI_SSE_USER_DIR"]
+LIBRARY_DIR = os.environ["COMFYUI_SSE_LIBRARY_DIR"]
+LOCAL_MODELS = os.path.join(USER_DIR, "models")
+GLOBAL_MODELS = os.path.join(LIBRARY_DIR, "models")
+GLOBAL_WORKFLOWS = os.path.join(LIBRARY_DIR, "workflows")
 
 
 class ComfyTray:
@@ -103,9 +105,7 @@ class ComfyTray:
         logger.info("Starting ComfyUI...")
         self.tray.setToolTip("ComfyUI: Starting...")
 
-        base_directory = os.path.expanduser("~/comfyui")
-
-        workflows_dir = os.path.join(base_directory, "user", "default", "workflows")
+        workflows_dir = os.path.join(USER_DIR, "user", "default", "workflows")
         os.makedirs(workflows_dir, exist_ok=True)
         sselibrary_link = os.path.join(workflows_dir, "SSELibrary")
         if os.path.islink(sselibrary_link) and os.readlink(sselibrary_link) != GLOBAL_WORKFLOWS:
@@ -113,7 +113,7 @@ class ComfyTray:
         if not os.path.lexists(sselibrary_link):
             os.symlink(GLOBAL_WORKFLOWS, sselibrary_link)
 
-        cmd_list = ["python3", COMFY_PATH, "--base-directory", base_directory]
+        cmd_list = ["python3", COMFY_PATH, "--base-directory", USER_DIR]
         if auto_launch:
             cmd_list.append("--auto-launch")
 
