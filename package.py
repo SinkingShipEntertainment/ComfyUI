@@ -1,6 +1,6 @@
 name = 'ComfyUI'
 
-version = '0.42.5.sse.1.0.1'
+version = '0.42.5.sse.1.0.2'
 
 description = 'ComfyUI'
 
@@ -74,6 +74,12 @@ def commands():
     env.COMFYUI_SSE_VERSION = external_version
     if internal_version:
         env.COMFYUI_SSE_VERSION = internal_version
+
+    # Shared models/workflows library; read by extra_model_paths.yaml,
+    # comfy_tray.py and sse_comfyops' farm runner.
+    env.COMFYUI_SSE_LIBRARY_DIR = '/mnt/vfx/projects/SSELibrary/libraries/comfyui'
+    # Per-artist ComfyUI base directory (local models, user data, workflows).
+    env.COMFYUI_SSE_USER_DIR = '${HOME}/comfyui'
 
     # Alias
     # executable = "python3 {root}/main.py --auto-launch --base-directory ~/comfyui"
