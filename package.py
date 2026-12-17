@@ -1,6 +1,6 @@
 name = 'ComfyUI'
 
-version = '0.42.5.sse.1.0.2'
+version = '0.49.2.sse.1.0.0'
 
 description = 'ComfyUI'
 
@@ -11,9 +11,9 @@ with scope('config') as c:
     c.release_packages_path = os.environ['SSE_REZ_REPO_RELEASE_EXT']
 
 requires = [
-    'comfyui_frontend_package-1.55.18',
-    'comfyui_workflow_templates-0.11.96',
-    'comfyui_embedded_docs-0.5.14',
+    'comfyui_frontend_package-1.61.21',
+    'comfyui_workflow_templates-0.11.139',
+    'comfyui_embedded_docs-0.5.20',
     'python-3',
     'torch',
     'torchsde',
@@ -27,16 +27,16 @@ requires = [
     'aiohttp-3.11.8+',
     'yarl-1.18.0+',
     'PyYAML',
-    'pillow',
+    'pillow-10.1.0+',
     'scipy',
     'tqdm',
     'psutil',
     'alembic',
     'SQLAlchemy-2.0.0+',
     'filelock',
-    'av-17.0.0+',
-    'comfy_kitchen-0.2.39',
-    'comfy_aimdo-0.5.6',
+    'av-17.1.0+',
+    'comfy_kitchen-0.2.44',
+    'comfy_aimdo-0.6.2',
     'requests',
     'simpleeval-1.0.0+',
     'blake3',
